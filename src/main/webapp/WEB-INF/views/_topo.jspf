@@ -15,6 +15,7 @@
     <a class="marca" href="${ctx}/">Biblioteca Web</a>
     <nav>
         <a href="${ctx}/itens">Acervo</a>
+        <a href="${ctx}/usuarios">Usuários</a>
     </nav>
 </header>
 <main>

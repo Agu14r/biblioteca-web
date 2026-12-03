@@ -1,8 +1,10 @@
 package br.edu.biblioteca.repository;
 
+import br.edu.biblioteca.model.Aluno;
 import br.edu.biblioteca.model.Biblioteca;
 import br.edu.biblioteca.model.Dvd;
 import br.edu.biblioteca.model.Livro;
+import br.edu.biblioteca.model.Professor;
 import br.edu.biblioteca.model.Revista;
 
 /**
@@ -28,6 +30,9 @@ public final class BibliotecaRepositorio {
         b.adicionarItem(new Livro("Código Limpo", 2008, "Robert C. Martin"));
         b.adicionarItem(new Revista("Superinteressante", 2024, 456));
         b.adicionarItem(new Dvd("Cosmos: Uma Odisseia do Espaço-Tempo", 2014, 572));
+
+        b.adicionarUsuario(new Aluno("Ana Souza", "ana@email.com", "São Paulo", "SP", "2024001"));
+        b.adicionarUsuario(new Professor("Carlos Lima", "carlos@email.com", "Campinas", "SP", "1234567"));
 
         return b;
     }
