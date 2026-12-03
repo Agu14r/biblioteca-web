@@ -23,6 +23,10 @@ public class ItemService {
         return biblioteca.getItens();
     }
 
+    public List<ItemAcervo> listarDisponiveis() {
+        return biblioteca.getItens().stream().filter(ItemAcervo::isDisponivel).toList();
+    }
+
     public ItemAcervo cadastrar(String tipo, String tituloTxt, String anoTxt,
                                 String autorTxt, String edicaoTxt, String duracaoTxt)
             throws ValidacaoException {

@@ -16,6 +16,7 @@
     <nav>
         <a href="${ctx}/itens">Acervo</a>
         <a href="${ctx}/usuarios">Usuários</a>
+        <a href="${ctx}/emprestimos">Empréstimos</a>
     </nav>
 </header>
 <main>

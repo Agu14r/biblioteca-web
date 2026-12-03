@@ -17,9 +17,11 @@ public class Biblioteca {
     private final String nome;
     private final List<ItemAcervo> itens = new ArrayList<>();
     private final List<Usuario> usuarios = new ArrayList<>();
+    private final List<Emprestimo> emprestimos = new ArrayList<>();
 
     private int proximoIdItem = 1;
     private int proximoIdUsuario = 1;
+    private int proximoIdEmprestimo = 1;
 
     public Biblioteca(String nome) {
         this.nome = nome;
@@ -61,5 +63,20 @@ public class Biblioteca {
 
     public synchronized List<Usuario> getUsuarios() {
         return Collections.unmodifiableList(new ArrayList<>(usuarios));
+    }
+
+    // ---------- Empréstimos ----------
+
+    public synchronized void adicionarEmprestimo(Emprestimo emprestimo) {
+        emprestimo.setId(proximoIdEmprestimo++);
+        emprestimos.add(emprestimo);
+    }
+
+    public synchronized Optional<Emprestimo> buscarEmprestimo(int id) {
+        return emprestimos.stream().filter(e -> e.getId() == id).findFirst();
+    }
+
+    public synchronized List<Emprestimo> getEmprestimos() {
+        return Collections.unmodifiableList(new ArrayList<>(emprestimos));
     }
 }
