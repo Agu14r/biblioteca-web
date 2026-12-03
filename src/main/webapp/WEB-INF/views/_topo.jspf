@@ -1,0 +1,26 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca Web</title>
+    <link rel="stylesheet" href="${ctx}/css/estilo.css">
+</head>
+<body>
+<header>
+    <a class="marca" href="${ctx}/">Biblioteca Web</a>
+    <nav>
+        <a href="${ctx}/itens">Acervo</a>
+    </nav>
+</header>
+<main>
+<c:if test="${not empty sucesso}">
+    <div class="alerta sucesso"><c:out value="${sucesso}" /></div>
+</c:if>
+<c:if test="${not empty erro}">
+    <div class="alerta erro"><strong>Atenção:</strong> <c:out value="${erro}" /></div>
+</c:if>
