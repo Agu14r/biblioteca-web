@@ -3,6 +3,7 @@ package br.edu.biblioteca.service;
 import java.time.Year;
 import java.util.List;
 
+import br.edu.biblioteca.exception.RegraNegocioException;
 import br.edu.biblioteca.exception.ValidacaoException;
 import br.edu.biblioteca.model.Biblioteca;
 import br.edu.biblioteca.model.Dvd;
@@ -50,5 +51,16 @@ public class ItemService {
 
         biblioteca.adicionarItem(item);
         return item;
+    }
+
+    public void remover(String idTxt) throws ValidacaoException, RegraNegocioException {
+        int id = Validador.inteiro("Id", idTxt, 1, Integer.MAX_VALUE);
+        ItemAcervo item = biblioteca.buscarItem(id)
+                .orElseThrow(() -> new RegraNegocioException("Item não encontrado."));
+        if (!item.isDisponivel()) {
+            throw new RegraNegocioException("Não é possível excluir \"" + item.getTitulo()
+                    + "\": ele está emprestado.");
+        }
+        biblioteca.removerItem(id);
     }
 }

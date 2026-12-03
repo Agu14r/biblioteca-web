@@ -7,7 +7,7 @@
 
 <table>
     <thead>
-    <tr><th>#</th><th>Tipo</th><th>Título</th><th>Ano</th><th>Detalhes</th><th>Situação</th></tr>
+    <tr><th>#</th><th>Tipo</th><th>Título</th><th>Ano</th><th>Detalhes</th><th>Situação</th><th></th></tr>
     </thead>
     <tbody>
     <c:forEach var="item" items="${itens}">
@@ -24,10 +24,17 @@
                     <c:otherwise><span class="texto-erro">Emprestado</span></c:otherwise>
                 </c:choose>
             </td>
+            <td>
+                <form method="post" action="${ctx}/itens" class="inline">
+                    <input type="hidden" name="acao" value="excluir">
+                    <input type="hidden" name="id" value="${item.id}">
+                    <button class="link-perigo" type="submit">Excluir</button>
+                </form>
+            </td>
         </tr>
     </c:forEach>
     <c:if test="${empty itens}">
-        <tr><td colspan="6" class="vazio">Nenhum item cadastrado.</td></tr>
+        <tr><td colspan="7" class="vazio">Nenhum item cadastrado.</td></tr>
     </c:if>
     </tbody>
 </table>

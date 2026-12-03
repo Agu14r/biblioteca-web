@@ -2,6 +2,7 @@ package br.edu.biblioteca.controller;
 
 import java.io.IOException;
 
+import br.edu.biblioteca.exception.RegraNegocioException;
 import br.edu.biblioteca.exception.ValidacaoException;
 import br.edu.biblioteca.model.ItemAcervo;
 import br.edu.biblioteca.service.ItemService;
@@ -14,7 +15,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * CONTROLADOR dos itens do acervo.
  * GET  /itens            -> lista os itens
  * GET  /itens?acao=novo  -> mostra o formulário
- * POST /itens            -> cadastra um novo item
+ * POST /itens            -> cadastra (ou exclui, se acao=excluir)
  */
 @WebServlet("/itens")
 public class ItemServlet extends BaseServlet {
@@ -35,7 +36,11 @@ public class ItemServlet extends BaseServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        cadastrar(req, resp);
+        if ("excluir".equals(req.getParameter("acao"))) {
+            excluir(req, resp);
+        } else {
+            cadastrar(req, resp);
+        }
     }
 
     private void listar(HttpServletRequest req, HttpServletResponse resp)
@@ -62,6 +67,17 @@ public class ItemServlet extends BaseServlet {
             // TRATAMENTO DE EXCEÇÃO: volta ao formulário mostrando o erro
             req.setAttribute("erro", e.getMessage());
             exibir(req, resp, "item-form");
+        }
+    }
+
+    private void excluir(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        try {
+            service.remover(req.getParameter("id"));
+            redirecionar(req, resp, "/itens", "Item excluído.");
+        } catch (ValidacaoException | RegraNegocioException e) {
+            req.setAttribute("erro", e.getMessage());
+            listar(req, resp);
         }
     }
 }
